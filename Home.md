@@ -23,6 +23,16 @@ From tool section `NGS: Du Novo` we ran:
 
 This step has generated two datasets: one for forward and one for reverse reads in [FASTA](https://en.wikipedia.org/wiki/FASTA_format) format. The downstream tools require [fastq](https://en.wikipedia.org/wiki/FASTQ_format) format. To address this we convert FASTA into fastq using **Combine FASTA and QUAL** from `NGS: QC and manipulation`. In this case the quality values are filled in with the maximum allowed value of 93, which is fine as we will not rely on quality scores in the rest of the analysis. 
 
+### Filtering consensi
+
+The _Du Novo_ algorithm occasionally inserts `N` and/or [IUPAC notations](https://en.wikipedia.org/wiki/Nucleic_acid_notation) at sites where a definive base cannot be identified according to the major rule consensus. We however do not want such bases when we call variants. The tool **Sequence Content Trimmer** will help with filtering these out. Here are the parameters we used:
+
+* `Bases to filter on = NRYSWKMBDHV` (all ambiguous nucleotides)
+* `Frequency threshold = 0.2` (A window [see below] cannot have more than 20% of ambiguous bases)
+* `Size of the window = 10` (Size of the window)
+* `Invert filter bases = No`
+* `Set a minimum read length 50` (We do not want _very_ short reads)
+
 ### Calling variants
 
 Calling variants involves the following steps:
@@ -58,7 +68,7 @@ The **NVC** generates a VCF file that can be viewed at genome browsers such as [
 * `Write header line = Yes`
 * `PRNG seed = EMPTY`
 
-There are approximately 3,000 lines in the output, which is clearly too much. Using **Filter** tool (`Filter and Sort`) with expression `c16 > 0.01` will get that number to only 4 (showing just some of the columns):
+There are approximately 3,000 lines in the output, which is clearly too much. Using **Filter** tool (`Filter and Sort`) with expression `c16 > 0.01` (because column 16 contains minor allele frequency [MAF] and we are interested in those sites where MAF >= 1%) will get that number to only 4 (showing just some of the columns):
 
 SAMPLE  | POS       |  MAJOR | MINOR | MAF     | BIAS
 :-------|:----------|-------:|------:|--------:|----:
