@@ -58,14 +58,14 @@ The **NVC** generates a VCF file that can be viewed at genome browsers such as [
 * `Write header line = Yes`
 * `PRNG seed = EMPTY`
 
-There are approximately 3,000 lines in the output, which is clearly too much. Using **Filter** tool (`Filter and Sort`) with expression `c16 > 0.01` will get that number to only 4:
+There are approximately 3,000 lines in the output, which is clearly too much. Using **Filter** tool (`Filter and Sort`) with expression `c16 > 0.01` will get that number to only 4 (showing just some of the columns):
 
-SAMPLE | CHR | POS | +A | +C | +G | +T | -A | -C | -G | -T | CVRG | ALLELES | MAJOR | MINOR | MAF | BIAS
--------|-----|-----|----|----|----|----|----|----|----|----|------|---------|-------|-------|-----|------
-bwa | chr9 | 130872141 | 7 | 0 | 810 | 0 | 7 | 0 | 275 | 0 | 1099 | 0 | G | A | 0.01274 | 1.276
-bwa-mem | chr9 | 130872141 | 7 | 0 | 810 | 0 | 7 | 0 | 275 | 0 | 1099 | 0 | G | A | 0.01274 | 1.276
-bwa | chr9 | 130880141 | 233 | 0 | 209 | 0 | 412 | 0 | 383 | 0 | 1237 | 2 | A | G | 0.47858 | 0.01862
-bwa-mem | chr9 | 130880141 | 233 | 0 | 209 | 0 | 412 | 0 | 383 | 0 | 1237 | 2 | A | G | 0.47858 | 0.01862
+SAMPLE  | POS       |  MAJOR | MINOR | MAF     | BIAS
+:-------|:----------|-------:|------:|--------:|----:
+bwa     | 130872141 |  G     |  A    | 0.01274 | 1.276
+bwa-mem | 130872141 |  G     |  A    | 0.01274 | 1.276
+bwa     | 130880141 |  A     |  G    | 0.47858 | 0.01862
+bwa-mem | 130880141 |  A     |  G    | 0.47858 | 0.01862
 
 
 
