@@ -83,4 +83,4 @@ The polymorphism we are interested in (and the one reported by [Schmitt and coll
 ## SC8 example
 [Galaxy history](https://usegalaxy.org/u/aun1/h/du-novo-sc8) 
 
-This example starts and initially proceeds in the same fashion as the [_ABL1_](https://github.com/galaxyproject/dunovo/wiki#abl1-example) example above. The differences begin at the [Generating Duplex Consensus Sequences (DCS)](
+This example starts and initially proceeds in the same fashion as the [_ABL1_](https://github.com/galaxyproject/dunovo/wiki#abl1-example) example above. The differences begin at the [Generating Duplex Consensus Sequences (DCS)](#generating-duplex-consensus-sequences-dcs) 
