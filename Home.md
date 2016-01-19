@@ -20,7 +20,7 @@ One can see that these data are of excellent quality and no additional processin
 From tool section `NGS: Du Novo` we ran:
  * **Make families** (`Tag length = 12`; `Invariant sequence length = 5`)
  * **Align families** (This is **the most** time consuming step of the workflow. It is best run overnight.)
- * **Make consensus reads** (`Minimum reads per family = 3`; `Minimum base quality = 20`)
+ * **Make consensus reads** (`Minimum reads per family = 3`; `Minimum base quality = 20`; `FASTQ format = Sanger` ; `Output single-strand consensus sequences = No`)
 
 This step has generated two datasets: one for forward and one for reverse reads in [FASTA](https://en.wikipedia.org/wiki/FASTA_format) format. The downstream tools require [fastq](https://en.wikipedia.org/wiki/FASTQ_format) format. To address this we convert FASTA into fastq using **Combine FASTA and QUAL** from `NGS: QC and manipulation`. In this case the quality values are filled in with the maximum allowed value of 93, which is fine as we will not rely on quality scores in the rest of the analysis. 
 
@@ -83,4 +83,9 @@ The polymorphism we are interested in (and the one reported by [Schmitt and coll
 ## SC8 example
 [Galaxy history](https://usegalaxy.org/u/aun1/h/du-novo-sc8) 
 
-This example starts and initially proceeds in the same fashion as the [_ABL1_](https://github.com/galaxyproject/dunovo/wiki#abl1-example) example above. The differences begin at the [Generating Duplex Consensus Sequences (DCS)](#generating-duplex-consensus-sequences-dcs) 
+This example starts and initially proceeds in the same fashion as the [_ABL1_](#abl1-example) example above. The differences begin at the [Generating Duplex Consensus Sequences (DCS)](#generating-duplex-consensus-sequences-dcs) step. Here we use the following parameters for the **Make consensus reads** tool:
+
+* `Minimum reads per family = 3`
+* `Minimum base quality = 20`
+* `FASTQ format = Sanger`
+* `Output single-strand consensus sequences = Yes` :point_left: This is the difference. Here we want to generate Single Stranded Consensus Sequences (SSCS) along with the DSCs. 
