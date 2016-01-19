@@ -1,6 +1,7 @@
 # Running _Du Novo_ interactively from Galaxy
 
 ## ABL1 example
+[Galaxy history](https://usegalaxy.org/u/aun1/h/du-novo-abl1)
 
 This page explains how to perform discovery of low frequency variants from duplex sequencing data. As an example dataset we use the _ABL1_ dataset published by Schmitt et al. ([2012](http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)). Specifically we use the dataset with an accession number [SRR1799908](http://www.ncbi.nlm.nih.gov/sra/?term=SRR1799908). 
 
@@ -18,7 +19,7 @@ One can see that these data are of excellent quality and no additional processin
 
 From tool section `NGS: Du Novo` we ran:
  * **Make families** (`Tag length = 12`; `Invariant sequence length = 5`)
- * **Align families**
+ * **Align families** (This is **the most** time consuming step of the workflow. It is best run overnight.)
  * **Make consensus reads** (`Minimum reads per family = 3`; `Minimum base quality = 20`)
 
 This step has generated two datasets: one for forward and one for reverse reads in [FASTA](https://en.wikipedia.org/wiki/FASTA_format) format. The downstream tools require [fastq](https://en.wikipedia.org/wiki/FASTQ_format) format. To address this we convert FASTA into fastq using **Combine FASTA and QUAL** from `NGS: QC and manipulation`. In this case the quality values are filled in with the maximum allowed value of 93, which is fine as we will not rely on quality scores in the rest of the analysis. 
@@ -77,6 +78,9 @@ bwa-mem | 130872141 |  G     |  A    | 0.01274 | 1.276
 bwa     | 130880141 |  A     |  G    | 0.47858 | 0.01862
 bwa-mem | 130880141 |  A     |  G    | 0.47858 | 0.01862
 
+The polymorphism we are interested in (and the one reported by [Schmitt and colleagues] (http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)) is at the position 130,872,141 and has a frequency of 1.28%.
 
+## SC8 example
+[Galaxy history](https://usegalaxy.org/u/aun1/h/du-novo-sc8) 
 
 
