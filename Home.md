@@ -83,9 +83,17 @@ The polymorphism we are interested in (and the one reported by [Schmitt and coll
 ## SC8 example
 [Galaxy history](https://usegalaxy.org/u/aun1/h/du-novo-sc8) 
 
+### Generating SSCSs
+
 This example starts and initially proceeds in the same fashion as the [_ABL1_](#abl1-example) example above. The differences begin at the [Generating Duplex Consensus Sequences (DCS)](#generating-duplex-consensus-sequences-dcs) step. Here we use the following parameters for the **Make consensus reads** tool:
 
 * `Minimum reads per family = 3`
 * `Minimum base quality = 20`
 * `FASTQ format = Sanger`
-* `Output single-strand consensus sequences = Yes` :point_left: This is the difference. Here we want to generate Single Stranded Consensus Sequences (SSCS) along with the DSCs. 
+* `Output single-strand consensus sequences = Yes` :point_left: This is the difference. Here we want to generate Single Stranded Consensus Sequences (SSCS) along with the DSCs. They will become handy once we estimate minor allele frequencies. 
+
+As a result of this the **Make consensus reads** will produce three datasets instead of two:
+
+* DCS forward
+* DCS reverse
+* SSCS all bundled together as a single dataset :point_left: we will use this dataset to call variants from SSCS data.
