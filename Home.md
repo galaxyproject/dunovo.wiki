@@ -37,8 +37,14 @@ Since we have used two mappers - we have two BAM datasets. Yet because we have s
 #### Left Aligning indels
 To normalize the positional distribution of indels we use **Left Align** utility (`NGS: Variant Analysis`) from [FreeBayes](https://github.com/ekg/freebayes#indels) package. This is necessary to avoid erroneous polymorphisms flanking regions with indels (e.g., in low complexity loci). 
 
-#### Tabulating differences
-To identify sites containing variants we use **Naive Variant Caller** (`NGS: Variant Analysis`) which produces a simple count of differences given coverage and base quality per site.  
+#### Tabulating the differences
+To identify sites containing variants we use **Naive Variant Caller (NVC)** (`NGS: Variant Analysis`) which produces a simple count of differences given coverage and base quality per site (remember though that our qualities were "faked" during the conversion from FASTA to fastq and cannot be used here). So in the case of _ABL1_ we set parameters as follow:
 
-
-
+* `Using reference genome = hg38`
+* `Restrict to regions: Chromosome = chr9; Start = 130000000; End = 140000000` (These are coordinates of the _ABL1_ gene. We set this prevent **NVC** from wandering across the genome to save time.)
+* `Minimum number of reads needed to consider a REF/ALT = 0` (Trying to maximize the number of sites. We can filter later.)
+* `Minimum base quality = 20` (This default and is irrelevant because of "faking" quality scores during the conversion from FASTA to fastq).
+* `Minimum mapping quality = 20` (This is helpful because it prevents reads mapping to multiple locations from being included in the tabulation. Such reads will have mapping quality of 0.)
+* `Ploidy = 1` (Ploidy is irrelevant here as it is a mixture of multiple genomes)
+* `Only write out positions with possible alternate alleles = Yes`
+* `Report counts by strand = Yes` (This will be helpful to gauge the strand bias).
