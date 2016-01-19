@@ -48,3 +48,24 @@ To identify sites containing variants we use **Naive Variant Caller (NVC)** (`NG
 * `Ploidy = 1` (Ploidy is irrelevant here as it is a mixture of multiple genomes)
 * `Only write out positions with possible alternate alleles = Yes`
 * `Report counts by strand = Yes` (This will be helpful to gauge the strand bias).
+
+The **NVC** generates a VCF file that can be viewed at genome browsers such as [IGV](https://www.broadinstitute.org/igv/). Yet one rarely finds variants by looking at genome browsers. The next step is to generate a tab-delimited dataset of nucleotide counts using **Variant Annotator** from `NGS: Variant Analysis`. We ran it with the following parameters:
+
+* `Minor allele frequency threshold = 1` (1%)
+* `Coverage threshold = 10` (To reduce noise)
+* `Do not filter sites or alleles = No`
+* `Output stranded base counts = Yes`
+* `Write header line = Yes`
+* `PRNG seed = EMPTY`
+
+There are approximately 3,000 lines in the output, which is clearly too much. Using **Filter** tool (`Filter and Sort`) with expression `c16 > 0.01` will get that number to only 4:
+
+```
+#SAMPLE	CHR	POS	+A	+C	+G	+T	-A	-C	-G	-T	CVRG	ALLELES	MAJOR	MINOR	MAF	BIAS
+bwa	chr9	130872141	7	0	810	0	7	0	275	0	1099	0	G	A	0.01274	1.276
+bwa-mem	chr9	130872141	7	0	810	0	7	0	275	0	1099	0	G	A	0.01274	1.276
+bwa	chr9	130880141	233	0	209	0	412	0	383	0	1237	2	A	G	0.47858	0.01862
+bwa-mem	chr9	130880141	233	0	209	0	412	0	383	0	1237	2	A	G	0.47858	0.01862
+
+```
+
