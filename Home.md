@@ -21,7 +21,7 @@ The DCS have the ultimate accuracy, yet the SSCS can be very useful when amplico
 |![hd](https://galaxyproject.org/duplex/het.png)|
 | Image by Barbara Arbeithuber from Stoler, Arbeithuber et al. (submitted) |
 
-In the image above there are two alleles: green (A) and red (G). After PCR a fraction of molecules are in heteroduplex state. If this is now used as the starting DNA for a DS experiment, the heteroduplex molecules will manifest themselves as having an `N` at this site (because _Do Novo_ interprets disagreements as `N`s during consensus generation). So, DSCs produced from this dataset will have `A`, `G`, and `N` at the polymorphic site. Yet, SSCSs will only have `A` and `G`. Thus SSCS will give a more accurate estimate of the allele frequency at this site in this particular case. 
+In the image above there are two alleles: green (A) and red (G). After PCR a fraction of molecules are in heteroduplex state. If this is now used as the starting DNA for a DS experiment, the heteroduplex molecules will manifest themselves as having an `N` at this site (because _Do Novo_ interprets disagreements as `N`s during consensus generation). So, DSCs produced from this dataset will have `A`, `G`, and `N` at the polymorphic site. Yet, SSCSs will only have `A` and `G`. Thus SSCS will give a more accurate estimate of the allele frequency at this site in this particular case. In _Du Novo_ SSCSs are generated when the **Output single-strand consensus sequences** option of **Du Novo: Make consensus reads** tool is set to `Yes` (see [here](#generating-duplex-consensus-sequences-dcs).
 
 ## How to use this tutorial
 
@@ -146,7 +146,7 @@ The polymorphism we are interested in (and the one reported by [Schmitt and coll
 
 ## Analysis of single strand consensus data
 
-SSCSs are generated when the **Output single-strand consensus sequences** option of **Du Novo: Make consensus reads** tool is set to `Yes`. Analysis of SSCS data follows almost exactly the same trajectory. The only difference is that these **do not** come as forward and reverse. Instead _Du Novo_ generates a single dataset. With this dataset we go through all the same steps:
+SSCSs are generated when the **Output single-strand consensus sequences** option of **Du Novo: Make consensus reads** tool is set to `Yes` (see [here](#generating-duplex-consensus-sequences-dcs). Analysis of SSCS data follows almost exactly the same trajectory. The only difference is that these **do not** come as forward and reverse. Instead _Du Novo_ generates a single dataset. With this dataset we go through all the same steps:
 
 * [Filtering consensi](#filtering-consensi)
 * [Generating fastq](#generating-fastq)
