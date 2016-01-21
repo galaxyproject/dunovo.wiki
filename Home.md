@@ -22,8 +22,6 @@ From tool section `NGS: Du Novo` we ran:
  * **Align families** (This is **the most** time consuming step of the workflow. It is best run overnight.)
  * **Make consensus reads** (`Minimum reads per family = 3`; `Minimum base quality = 20`; `FASTQ format = Sanger` ; `Output single-strand consensus sequences = Yes`)
 
-This step has generated two datasets: one for forward and one for reverse reads in [FASTA](https://en.wikipedia.org/wiki/FASTA_format) format. The downstream tools require [fastq](https://en.wikipedia.org/wiki/FASTQ_format) format. To address this we convert FASTA into fastq using **Combine FASTA and QUAL** from `NGS: QC and manipulation`. In this case the quality values are filled in with the maximum allowed value of 93, which is fine as we will not rely on quality scores in the rest of the analysis. 
-
 ### Filtering consensi
 
 The _Du Novo_ algorithm occasionally inserts `N` and/or [IUPAC notations](https://en.wikipedia.org/wiki/Nucleic_acid_notation) at sites where a definive base cannot be identified according to the major rule consensus. We however do not want such bases when we call variants. The tool **Sequence Content Trimmer** will help with filtering these out. Here are the parameters we used:
@@ -32,7 +30,14 @@ The _Du Novo_ algorithm occasionally inserts `N` and/or [IUPAC notations](https:
 |-----------------------------------|
 |![ContentTrimmer](https://galaxyproject.org/duplex/contentTrimmer.png)|
 | Where: |
-|- `Paired reads = Paired (because DCSs are reported as forward and reverse)`<br>- `Bases to filter on = NRYSWKMBDHV` (all ambiguous nucleotides)<br>- `Frequency threshold = 0.2` (A window [see below] cannot have more than 20% of ambiguous bases)<br>- `Size of the window = 10` (Size of the window)<br>- `Invert filter bases = No`<br>- `Set a minimum read length = 50` (We do not want _very_ short reads)|
+|- `Paired reads = Paired` (because DCSs are reported as forward and reverse)<br>- `Bases to filter on = NRYSWKMBDHV` (all ambiguous nucleotides)<br>- `Frequency threshold = 0.2` (A window [see below] cannot have more than 20% of ambiguous bases)<br>- `Size of the window = 10` (Size of the window)<br>- `Invert filter bases = No`<br>- `Set a minimum read length = 50` (We do not want _very_ short reads)|
+
+This will filter forward and reverse DCSs are report them in [FASTA](https://en.wikipedia.org/wiki/FASTA_format) format. Yet the downstream tools require [fastq](https://en.wikipedia.org/wiki/FASTQ_format) format. To address this we convert FASTA into fastq using **Combine FASTA and QUAL** from `NGS: QC and manipulation`. In this case the quality values are filled in with the maximum allowed value of 93, which is fine as we will not rely on quality scores in the rest of the analysis. 
+
+| Combine FASTA and QUAL |
+|-----------------------------------|
+|![ContentTrimmer](https://galaxyproject.org/duplex/combineFandQ.png)|
+| Note that here two datasets are selected simultaneously because we clicked the multiple datasets button ![](https://galaxyproject.org/duplex/multiDataset.png the left of the **FASTA File** dropdown.|
 
 ### Calling variants
 
