@@ -47,7 +47,7 @@ The starting point of the analyses are sequencing reads (usually in [fastq](http
 
 ### Getting data in and assessing quality
 
-We uploaded data directly from SRA as shown in [this screencast](https://vimeo.com/121187220). This created two datasets in our galaxy history: one for forward reads and one for reverse. We then evaluated the quality of the data by running FastQC on both datasets (forward and reverse) to obtain the following plots:
+We uploaded Schmitt et al. ([2015](http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)) data directly from SRA as shown in [this screencast](https://vimeo.com/121187220). This created two datasets in our galaxy history: one for forward reads and one for reverse. We then evaluated the quality of the data by running FastQC on both datasets (forward and reverse) to obtain the following plots:
 
 A. Forward | B. Reverse
 :--|:---
