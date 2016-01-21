@@ -27,9 +27,11 @@ In the image above there are two alleles: green (A) and red (G). After PCR a fra
 
 If you are not familiar with Galaxy, [here](https://github.com/nekrut/galaxy/wiki/Galaxy101-1) is a good place to start. The entire analysis described here is accessible as a [Galaxy history](https://usegalaxy.org/u/aun1/h/duplex-analysis-abl1) (by clicking on this link you can create your own copy and play with it).
 
-Each history item has a ![refresh](http://galaxyproject.org/galaxy101/fa-refresh.png) button:
+Each history item has a Rerun ![refresh](http://galaxyproject.org/galaxy101/fa-refresh.png) button:
 
 ![History Item](http://galaxyproject.org/duplex/histItem.png)
+
+Clicking this button will show you how this tool was run with all parameters filled in exactly.
 
 ## Analyzing duplex consensus sequences
 [Galaxy history](https://usegalaxy.org/u/aun1/h/du-novo-abl1)
