@@ -146,7 +146,7 @@ The polymorphism we are interested in (and the one reported by [Schmitt and coll
 
 ## Analysis of single strand consensus data
 
-Analysis of SSCS data follows almost exactly the same trajectory. The only difference is that these **do not** come as forward and reverse. Instead _Du Novo_ generates a single dataset. With this dataset we go through all the same steps:
+SSCSs are generated when the **Output single-strand consensus sequences** option of **Du Novo: Make consensus reads** tool is set to `Yes`. Analysis of SSCS data follows almost exactly the same trajectory. The only difference is that these **do not** come as forward and reverse. Instead _Du Novo_ generates a single dataset. With this dataset we go through all the same steps:
 
 * [Filtering consensi](#filtering-consensi)
 * [Generating fastq](#generating-fastq)
