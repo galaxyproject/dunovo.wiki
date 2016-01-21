@@ -50,6 +50,13 @@ Here we use two mappers for added reliability. Importantly, when running each of
 |![](https://galaxyproject.org/duplex/bwa-mem.png)|
 |**Note** that we are comparing DCSs against human genome version `hg38`, use forward and reverse DCSs are the `first` and `second` set of reads.|
 
+We then repeat essentially the same with **BWA**:
+
+| Running BWA |
+|-----------------------------------|
+|![](https://galaxyproject.org/duplex/bwa.png)|
+|**Note** only here we use `bwa` are the readgroup ID.|
+
 #### Merging 
 Since we have used two mappers - we have two BAM datasets. Yet because we have set readgroups we can now merge them into a single BAM dataset. This is because the individual reads will be labelled with readgroups (you will see how it will help later). To merge we use **MergeSamFiles** from `NGS: Picard`.
 
