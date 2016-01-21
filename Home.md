@@ -47,7 +47,14 @@ One can see that these data are of excellent quality and no additional processin
 From tool section `NGS: Du Novo` we ran:
  * **Make families** (`Tag length = 12`; `Invariant sequence length = 5`)
  * **Align families** (This is **the most** time consuming step of the workflow. It is best run overnight.)
- * **Make consensus reads** (`Minimum reads per family = 3`; `Minimum base quality = 20`; `FASTQ format = Sanger` ; `Output single-strand consensus sequences = Yes`)
+ * **Make consensus reads** (`Minimum reads per family = 3`; `Minimum base quality = 20`; `FASTQ format = Sanger` ; `Output single-strand consensus sequences = Yes` :point_left: This is particularly important as explained below the following image)
+
+This is the exact image of the **Make consensus reads** interface:
+
+| Making DCS and SSCS |
+|-----------------------------------|
+|![Make consesni](https://galaxyproject.org/duplex/makeCons.png)|
+
 
 ### Filtering consensi
 
