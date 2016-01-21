@@ -80,14 +80,13 @@ To identify sites containing variants we use **Naive Variant Caller (NVC)** (`NG
 |![](https://galaxyproject.org/duplex/nvc.png)|
 | Where:<br>- `Using reference genome = hg38` (As mentioned above, needs to be set to the same genome one have mapped against.)<br>- `Restrict to regions: Chromosome = chr9; Start = 130000000; End = 140000000` (These are coordinates of the _ABL1_ gene. We set this prevent **NVC** from wandering across the genome to save time.)<br>- `Minimum number of reads needed to consider a REF/ALT = 0` (Trying to maximize the number of sites. We can filter later.)<br>- `Minimum base quality = 20` (This default and is irrelevant because of "faking" quality scores during the conversion from FASTA to fastq).<br>- `Minimum mapping quality = 20` (This is helpful because it prevents reads mapping to multiple locations from being included in the tabulation. Such reads will have mapping quality of 0.)<br>- `Ploidy = 1` (Ploidy is irrelevant here as it is a mixture of multiple genomes)<br>- `Only write out positions with possible alternate alleles = Yes`<br>- `Report counts by strand = Yes` (This will be helpful to gauge the strand bias).|
 
-The **NVC** generates a VCF file that can be viewed at genome browsers such as [IGV](https://www.broadinstitute.org/igv/). Yet one rarely finds variants by looking at genome browsers. The next step is to generate a tab-delimited dataset of nucleotide counts using **Variant Annotator** from `NGS: Variant Analysis`. We ran it with the following parameters:
+The **NVC** generates a [VCF](https://en.wikipedia.org/wiki/Variant_Call_Format) file that can be viewed at genome browsers such as [IGV](https://www.broadinstitute.org/igv/). Yet one rarely finds variants by looking at genome browsers. The next step is to generate a tab-delimited dataset of nucleotide counts using **Variant Annotator** from `NGS: Variant Analysis`. We ran it with the following parameters:
 
-* `Minor allele frequency threshold = 1` (1%)
-* `Coverage threshold = 10` (To reduce noise)
-* `Do not filter sites or alleles = No`
-* `Output stranded base counts = Yes`
-* `Write header line = Yes`
-* `PRNG seed = EMPTY`
+| Finding variants with NVC |
+|-----------------------------------|
+|![](https://galaxyproject.org/duplex/va.png)|
+| Where `Coverage threshold = 10` (To reduce noise) and `Output stranded base counts = Yes` (to see strand bias) |
+
 
 There are approximately 3,000 lines in the output, which is clearly too much. Using **Filter** tool (`Filter and Sort`) with expression `c16 > 0.01` (because column 16 contains minor allele frequency [MAF] and we are interested in those sites where MAF >= 1%) will get that number to only 4 (showing just some of the columns):
 
