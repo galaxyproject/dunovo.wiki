@@ -169,4 +169,17 @@ SSCSs are generated when the **Output single-strand consensus sequences** option
  - [Left aligning indels](#left-aligning-indels)
  - [Tabulating the differences](#tabulating-the-differences)
 
+## Repeating this analysis using workflows
 
+The analysis described above can be rerun using a workflow. Workflow combined all steps into a single entity that only needs to be executed once. We provide two workflows:
+
+* _Du Novo_ analysis from reads (import from [here](https://usegalaxy.org/u/aun1/w/duplex-analysis-from-reads)). This workflow uses fastq reads as input. It should be used if you analyze data for first time. 
+* _Du Novo_ analysis from aligned families (import from [here](https://usegalaxy.org/u/aun1/w/copy-of-duplex-analysis-from-reads)). This workflow starts with aligned families (it does not include _Du Novo_ tools). It should be used for re-analysis of already generated DCS and SSCS data. 
+
+| Starting from Reads |
+|-----------------------------------|
+|![](https://galaxyproject.org/duplex/fromReads.png)|
+
+| Starting from DCS/SSCS data |
+|-----------------------------------|
+|![](https://galaxyproject.org/duplex/fromDCS.png)|
