@@ -25,6 +25,8 @@ In the image above there are two alleles: green (A) and red (G). After PCR a fra
 
 ## How to use this tutorial
 
+To Finish Today (Jan 21)
+
 ## Analyzing duplex consensus sequences
 [Galaxy history](https://usegalaxy.org/u/aun1/h/du-novo-abl1)
 
