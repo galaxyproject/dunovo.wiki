@@ -148,9 +148,13 @@ The polymorphism we are interested in (and the one reported by [Schmitt and coll
 
 Analysis of SSCS data follows almost exactly the same trajectory. The only difference is that these **do not** come as forward and reverse. Instead _Du Novo_ generates a single dataset. With this dataset we go through all the same steps:
 
-* Filtering consensi (as shown [here](#filtering-consensi))
-* Calling variants
- - Aligning against genome (here this difference is that we shown a single end option and use a single dataset as input)
- - Merging
- - Left aligning indels
+* [Filtering consensi](#filtering-consensi)
+* [Generating fastq](#generating-fastq)
+* [Calling variants](#calling-variants)
+ - [Aligning against genome](#align-against-genome-with-bwa-and-bwa-mem) (here the difference is that one needs to choose a single end option and use a single dataset as input)
+ - [Merging](#merging)
+ - [Left aligning indels](#left-aligning-indels)
+ - [Tabulating the differences](#tabulating-the-differences)
+
+
 
