@@ -82,13 +82,19 @@ To identify sites containing variants we use **Naive Variant Caller (NVC)** (`NG
 
 The **NVC** generates a [VCF](https://en.wikipedia.org/wiki/Variant_Call_Format) file that can be viewed at genome browsers such as [IGV](https://www.broadinstitute.org/igv/). Yet one rarely finds variants by looking at genome browsers. The next step is to generate a tab-delimited dataset of nucleotide counts using **Variant Annotator** from `NGS: Variant Analysis`. We ran it with the following parameters:
 
-| Finding variants with NVC |
+| Annotating variable sites |
 |-----------------------------------|
 |![](https://galaxyproject.org/duplex/va.png)|
 | Where `Coverage threshold = 10` (To reduce noise) and `Output stranded base counts = Yes` (to see strand bias) |
 
 
-There are approximately 3,000 lines in the output, which is clearly too much. Using **Filter** tool (`Filter and Sort`) with expression `c16 > 0.01` (because column 16 contains minor allele frequency [MAF] and we are interested in those sites where MAF >= 1%) will get that number to only 4 (showing just some of the columns):
+There are 260 lines in the output, which is clearly too much. Using **Filter** tool (`Filter and Sort`) with expression `c16 >= 0.01`(because column 16 contains minor allele frequency [MAF] and we are interested in those sites where MAF >= 1%): 
+
+| Filtering variable sites |
+|-----------------------------------|
+|![](https://galaxyproject.org/duplex/va.png)|
+
+will get that number to only 4 (showing just some of the columns):
 
 SAMPLE  | POS       |  MAJOR | MINOR | MAF     | BIAS
 :-------|:----------|-------:|------:|--------:|----:
