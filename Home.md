@@ -18,8 +18,10 @@ The DCS have the ultimate accuracy, yet the SSCS can be very useful when amplico
 
 | Heteroduplex formation in ampliconic templates |
 |-----------------------------------|
-|![hd](https://galaxyproject.org/duplex/heteroduplex.png)|
+|![hd](https://galaxyproject.org/duplex/het.png)|
 | Image by Barbara Arbeithuber from Stoler, Arbeithuber et al. (submitted) |
+
+In the image above there are two alleles: green and blue. After PCR some fraction of molecules are in heteroduplex state. If this is now used as the starting DNA for a DS experiment, the heteroduplex molecules  
 
 ## How to use this tutorial
 
