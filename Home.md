@@ -54,6 +54,7 @@ This is the exact image of the **Make consensus reads** interface:
 | Making DCS and SSCS |
 |-----------------------------------|
 |![Make consesni](https://galaxyproject.org/duplex/makeCons.png)|
+|:heavy_exclamation_mark: **Note** that **Output single-strand consensus sequences** is set to `Yes`. [Above](#background) we explained why single-strand consensus sequences (SSCS) may be important. [Below](#analysis-of-single-strand-consensus-data) we show how they can be used.
 
 
 ### Filtering consensi
@@ -141,4 +142,4 @@ We can see that results of both mappers agree very well. The reason we see these
 
 The polymorphism we are interested in (and the one reported by [Schmitt and colleagues] (http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)) is at the position 130,872,141 and has a frequency of 1.3%. The other site (position 130,880,141) is a known common variant [rs2227985](http://www.ncbi.nlm.nih.gov/SNP/snp_ref.cgi?type=rs&rs=rs2227985), which heterozygous in this sample. 
 
-## Analysis of single stranded consensus data
+## Analysis of single strand consensus data
