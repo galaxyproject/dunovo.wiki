@@ -37,7 +37,7 @@ This will filter forward and reverse DCSs are report them in [FASTA](https://en.
 | Combine FASTA and QUAL |
 |-----------------------------------|
 |![ContentTrimmer](https://galaxyproject.org/duplex/combineFandQ.png)|
-| **Note** that here two datasets are selected simultaneously because we clicked the multiple datasets button the left of the **FASTA File** dropdown: ![](https://galaxyproject.org/duplex/multiDataset.png)|
+| **Note** that here two datasets are selected simultaneously because we clicked the multiple datasets button the left of the **FASTA File** dropdown:<br> ![](https://galaxyproject.org/duplex/multiDataset.png)|
 
 ### Calling variants
 
