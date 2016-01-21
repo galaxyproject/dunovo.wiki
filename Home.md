@@ -143,3 +143,12 @@ We can see that results of both mappers agree very well. The reason we see these
 The polymorphism we are interested in (and the one reported by [Schmitt and colleagues] (http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)) is at the position 130,872,141 and has a frequency of 1.3%. The other site (position 130,880,141) is a known common variant [rs2227985](http://www.ncbi.nlm.nih.gov/SNP/snp_ref.cgi?type=rs&rs=rs2227985), which heterozygous in this sample. 
 
 ## Analysis of single strand consensus data
+
+Analysis of SSCS data follows almost exactly the same trajectory. The only difference is that these **do not** come as forward and reverse. Instead _Du Novo_ generates a single dataset. With this dataset we go through all the same steps:
+
+* Filtering consensi
+* Calling variants
+ - Aligning against genome
+ - Merging
+ - Left aligning indels
+
