@@ -75,14 +75,10 @@ To normalize the positional distribution of indels we use **Left Align** utility
 #### Tabulating the differences
 To identify sites containing variants we use **Naive Variant Caller (NVC)** (`NGS: Variant Analysis`) which produces a simple count of differences given coverage and base quality per site (remember though that our qualities were "faked" during the conversion from FASTA to fastq and cannot be used here). So in the case of _ABL1_ we set parameters as follow:
 
-* `Using reference genome = hg38`
-* `Restrict to regions: Chromosome = chr9; Start = 130000000; End = 140000000` (These are coordinates of the _ABL1_ gene. We set this prevent **NVC** from wandering across the genome to save time.)
-* `Minimum number of reads needed to consider a REF/ALT = 0` (Trying to maximize the number of sites. We can filter later.)
-* `Minimum base quality = 20` (This default and is irrelevant because of "faking" quality scores during the conversion from FASTA to fastq).
-* `Minimum mapping quality = 20` (This is helpful because it prevents reads mapping to multiple locations from being included in the tabulation. Such reads will have mapping quality of 0.)
-* `Ploidy = 1` (Ploidy is irrelevant here as it is a mixture of multiple genomes)
-* `Only write out positions with possible alternate alleles = Yes`
-* `Report counts by strand = Yes` (This will be helpful to gauge the strand bias).
+| Finding variants with NVC |
+|-----------------------------------|
+|![](https://galaxyproject.org/duplex/nvc.png)|
+|Where:<br>- `Using reference genome = hg38` (As mentioned above, needs to be set to the same genome one have mapped against`)<br>- `Restrict to regions: Chromosome = chr9; Start = 130000000; End = 140000000` (These are coordinates of the _ABL1_ gene. We set this prevent **NVC** from wandering across the genome to save time.<br>- `Minimum number of reads needed to consider a REF/ALT = 0` (Trying to maximize the number of sites. We can filter later.)<br>- `Minimum base quality = 20` (This default and is irrelevant because of "faking" quality scores during the conversion from FASTA to fastq).<br>- `Minimum mapping quality = 20` (This is helpful because it prevents reads mapping to multiple locations from being included in the tabulation. Such reads will have mapping quality of 0.)<br>- `Ploidy = 1` (Ploidy is irrelevant here as it is a mixture of multiple genomes)<br>- `Only write out positions with possible alternate alleles = Yes`<br>- `Report counts by strand = Yes` (This will be helpful to gauge the strand bias).|
 
 The **NVC** generates a VCF file that can be viewed at genome browsers such as [IGV](https://www.broadinstitute.org/igv/). Yet one rarely finds variants by looking at genome browsers. The next step is to generate a tab-delimited dataset of nucleotide counts using **Variant Annotator** from `NGS: Variant Analysis`. We ran it with the following parameters:
 
