@@ -32,12 +32,14 @@ The _Du Novo_ algorithm occasionally inserts `N` and/or [IUPAC notations](https:
 |-----------------------------------|
 |![ContentTrimmer](https://galaxyproject.org/duplex/contentTrimmer.png)|
 | Where: |
-|* `Paired reads = Paired` 
+|```
+* `Paired reads = Paired` 
  * `Bases to filter on = NRYSWKMBDHV` (all ambiguous nucleotides) 
  * `Frequency threshold = 0.2` (A window [see below] cannot have more than 20% of ambiguous bases) 
  * `Size of the window = 10` (Size of the window) 
  * `Invert filter bases = No` 
- * `Set a minimum read length = 50` (We do not want _very_ short reads) |
+ * `Set a minimum read length = 50` (We do not want _very_ short reads) 
+```|
 
 ### Calling variants
 
