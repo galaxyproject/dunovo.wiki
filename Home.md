@@ -92,7 +92,7 @@ We then repeat essentially the same with **BWA**:
 | Running BWA |
 |-----------------------------------|
 |![](https://galaxyproject.org/duplex/bwa.png)|
-|:heavy_exclamation_mark:**Note** only here we use `bwa` as the readgroup ID.|
+|:heavy_exclamation_mark:**Note** here we use `bwa` as the readgroup ID.|
 
 #### Merging 
 Since we have used two mappers - we have two BAM datasets. Yet because we have set readgroups we can now merge them into a single BAM dataset. This is because the individual reads will be labelled with readgroups (you will see how it will help later). To merge we use **MergeSamFiles** from `NGS: Picard`:
