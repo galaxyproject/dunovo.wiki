@@ -1,9 +1,20 @@
-# Running _Du Novo_ interactively from Galaxy
+# Running _Du Novo_ interactively from Galaxy | An _ABL1_ example
 
-## ABL1 example
+## Background
+
+Calling low frequency variants from next generation sequencing (NGS) data is challenging due to significant amount of noise characteristic of NGS technologies. [Duplex sequencing](http://www.pnas.org/content/109/36/14508.short) (DS) was designed to address this problem by increasing sequencing accuracy by over four orders of magnitude. DS uses randomly generated barcodes to uniquely tag each molecule in a sample. The tagged fragments are then PCR amplified prior to the preparation of a sequencing library, creating fragment families characterized by unique combination of barcodes at both 5’ and 3’ ends:
+
+| The logic of duplex sequencing |
+|-----------------------------------|
+|![duplex](https://galaxyproject.org/duplex/ds.png)|
+| From Schmitt et al. [(2012)](http://www.pnas.org/content/109/36/14508.short) |
+
+## How to use this tutorial
+
+## Analyzing duplex consensus sequences
 [Galaxy history](https://usegalaxy.org/u/aun1/h/du-novo-abl1)
 
-This page explains how to perform discovery of low frequency variants from duplex sequencing data. As an example dataset we use the _ABL1_ dataset published by Schmitt et al. ([2012](http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)). Specifically we use the dataset with an accession number [SRR1799908](http://www.ncbi.nlm.nih.gov/sra/?term=SRR1799908). 
+This page explains how to perform discovery of low frequency variants from duplex sequencing data. As an example dataset we use the _ABL1_ dataset published by Schmitt et al. ([2015](http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)). Specifically we use the dataset with an accession number [SRR1799908](http://www.ncbi.nlm.nih.gov/sra/?term=SRR1799908). 
 
 ### Getting data in and assessing quality
 
@@ -105,22 +116,6 @@ bwa-mem | 130,880,141 |  A     |  G    | 0.479 |
 
 We can see that results of both mappers agree very well. The reason we see these numbers grouped by mappers is because we have correctly set the readgroups while [mapping](#align-against-genome-with-bwa-and-bwa-mem). 
 
-The polymorphism we are interested in (and the one reported by [Schmitt and colleagues] (http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)) is at the position 130,872,141 and has a frequency of 1.28%. The other site (position 130,880,141) is a known common variant [rs2227985](http://www.ncbi.nlm.nih.gov/SNP/snp_ref.cgi?type=rs&rs=rs2227985), which heterozygous in this sample. 
+The polymorphism we are interested in (and the one reported by [Schmitt and colleagues] (http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)) is at the position 130,872,141 and has a frequency of 1.3%. The other site (position 130,880,141) is a known common variant [rs2227985](http://www.ncbi.nlm.nih.gov/SNP/snp_ref.cgi?type=rs&rs=rs2227985), which heterozygous in this sample. 
 
-## SC8 example
-[Galaxy history](https://usegalaxy.org/u/aun1/h/du-novo-sc8) 
-
-### Generating SSCSs
-
-This example starts and initially proceeds in the same fashion as the [_ABL1_](#abl1-example) example above. The differences begin at the [Generating Duplex Consensus Sequences (DCS)](#generating-duplex-consensus-sequences-dcs) step. Here we use the following parameters for the **Make consensus reads** tool:
-
-* `Minimum reads per family = 3`
-* `Minimum base quality = 20`
-* `FASTQ format = Sanger`
-* `Output single-strand consensus sequences = Yes` :point_left: This is the difference. Here we want to generate Single Stranded Consensus Sequences (SSCS) along with the DSCs. They will become handy once we estimate minor allele frequencies. 
-
-As a result of this the **Make consensus reads** will produce three datasets instead of two:
-
-* DCS forward
-* DCS reverse
-* SSCS all bundled together as a single dataset :point_left: we will use this dataset to call variants from SSCS data.
+## Analysis of single stranded consensus data
