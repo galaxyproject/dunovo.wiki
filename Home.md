@@ -1,5 +1,7 @@
 # Running _Du Novo_ interactively from Galaxy | An _ABL1_ example
 
+This page explains how to perform discovery of low frequency variants from duplex sequencing data. As an example dataset we use the _ABL1_ dataset published by Schmitt et al. ([2015](http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)). Specifically we use the dataset with an accession number [SRR1799908](http://www.ncbi.nlm.nih.gov/sra/?term=SRR1799908). 
+
 ## Background
 
 Calling low frequency variants from next generation sequencing (NGS) data is challenging due to significant amount of noise characteristic of NGS technologies. [Duplex sequencing](http://www.pnas.org/content/109/36/14508.short) (DS) was designed to address this problem by increasing sequencing accuracy by over four orders of magnitude. DS uses randomly generated barcodes to uniquely tag each molecule in a sample. The tagged fragments are then PCR amplified prior to the preparation of a sequencing library, creating fragment families characterized by unique combination of barcodes at both 5’ and 3’ ends:
@@ -33,10 +35,15 @@ Each history item has a Rerun ![refresh](http://galaxyproject.org/galaxy101/fa-r
 
 Clicking this button will show you how this tool was run with all parameters filled in exactly.
 
-## Analyzing duplex consensus sequences
-[Galaxy history](https://usegalaxy.org/u/aun1/h/du-novo-abl1)
+This analysis (and consequently the Galaxy's history) can be divided into three parts:
 
-This page explains how to perform discovery of low frequency variants from duplex sequencing data. As an example dataset we use the _ABL1_ dataset published by Schmitt et al. ([2015](http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)). Specifically we use the dataset with an accession number [SRR1799908](http://www.ncbi.nlm.nih.gov/sra/?term=SRR1799908). 
+| Analysis outline |
+|-----------------------------------|
+|![outline](https://galaxyproject.org/duplex/historyOverview.png)|
+
+## Generating consensus sequences
+
+
 
 ### Getting data in and assessing quality
 
@@ -161,6 +168,5 @@ SSCSs are generated when the **Output single-strand consensus sequences** option
  - [Merging](#merging)
  - [Left aligning indels](#left-aligning-indels)
  - [Tabulating the differences](#tabulating-the-differences)
-
 
 
