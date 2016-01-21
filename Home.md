@@ -146,7 +146,7 @@ The polymorphism we are interested in (and the one reported by [Schmitt and coll
 
 Analysis of SSCS data follows almost exactly the same trajectory. The only difference is that these **do not** come as forward and reverse. Instead _Du Novo_ generates a single dataset. With this dataset we go through all the same steps:
 
-* Filtering consensi
+* Filtering consensi (as in #filtering-consensi)
 * Calling variants
  - Aligning against genome
  - Merging
