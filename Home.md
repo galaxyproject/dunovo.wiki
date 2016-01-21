@@ -20,7 +20,7 @@ One can see that these data are of excellent quality and no additional processin
 From tool section `NGS: Du Novo` we ran:
  * **Make families** (`Tag length = 12`; `Invariant sequence length = 5`)
  * **Align families** (This is **the most** time consuming step of the workflow. It is best run overnight.)
- * **Make consensus reads** (`Minimum reads per family = 3`; `Minimum base quality = 20`; `FASTQ format = Sanger` ; `Output single-strand consensus sequences = No`)
+ * **Make consensus reads** (`Minimum reads per family = 3`; `Minimum base quality = 20`; `FASTQ format = Sanger` ; `Output single-strand consensus sequences = Yes`)
 
 This step has generated two datasets: one for forward and one for reverse reads in [FASTA](https://en.wikipedia.org/wiki/FASTA_format) format. The downstream tools require [fastq](https://en.wikipedia.org/wiki/FASTQ_format) format. To address this we convert FASTA into fastq using **Combine FASTA and QUAL** from `NGS: QC and manipulation`. In this case the quality values are filled in with the maximum allowed value of 93, which is fine as we will not rely on quality scores in the rest of the analysis. 
 
@@ -28,6 +28,9 @@ This step has generated two datasets: one for forward and one for reverse reads 
 
 The _Du Novo_ algorithm occasionally inserts `N` and/or [IUPAC notations](https://en.wikipedia.org/wiki/Nucleic_acid_notation) at sites where a definive base cannot be identified according to the major rule consensus. We however do not want such bases when we call variants. The tool **Sequence Content Trimmer** will help with filtering these out. Here are the parameters we used:
 
+![ContentTrimmer](https://galaxyproject.org/duplex/contentTrimmer.png)
+
+* `Paired reads = Paired`
 * `Bases to filter on = NRYSWKMBDHV` (all ambiguous nucleotides)
 * `Frequency threshold = 0.2` (A window [see below] cannot have more than 20% of ambiguous bases)
 * `Size of the window = 10` (Size of the window)
