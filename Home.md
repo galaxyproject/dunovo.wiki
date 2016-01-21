@@ -21,7 +21,7 @@ The DCS have the ultimate accuracy, yet the SSCS can be very useful when amplico
 |![hd](https://galaxyproject.org/duplex/het.png)|
 | Image by Barbara Arbeithuber from Stoler, Arbeithuber et al. (submitted) |
 
-In the image above there are two alleles: green and blue. After PCR some fraction of molecules are in heteroduplex state. If this is now used as the starting DNA for a DS experiment, the heteroduplex molecules  
+In the image above there are two alleles: green (A) and red (G). After PCR a fraction of molecules are in heteroduplex state. If this is now used as the starting DNA for a DS experiment, the heteroduplex molecules will manifest themselves as having an `N` at this site (because _Do Novo_ interprets disagreements as `N`s during consensus generation). So, DSCs produced from this dataset will have `A`, `G`, and `N` at the polymorphic site. Yet, SSCSs will only have `A` and `G`. Thus SSCS will give a more accurate estimate of the allele frequency at this site in this particular case. 
 
 ## How to use this tutorial
 
