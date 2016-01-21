@@ -73,7 +73,7 @@ This will filter forward and reverse DCSs are report them in [FASTA](https://en.
 | Combine FASTA and QUAL |
 |-----------------------------------|
 |![ContentTrimmer](https://galaxyproject.org/duplex/combineFandQ.png)|
-| **Note** that here two datasets are selected simultaneously because we clicked the multiple datasets button the left of the **FASTA File** dropdown:<br> ![](https://galaxyproject.org/duplex/multiDataset.png)|
+| :heavy_exclamation_mark:**Note** that here two datasets are selected simultaneously because we clicked the multiple datasets button the left of the **FASTA File** dropdown:<br> ![](https://galaxyproject.org/duplex/multiDataset.png)|
 
 ### Calling variants
 
@@ -85,14 +85,14 @@ Here we use two mappers for added reliability. Importantly, when running each of
 | Running BWA-MEM |
 |-----------------------------------|
 |![](https://galaxyproject.org/duplex/bwa-mem.png)|
-|**Note** that we are comparing DCSs against human genome version `hg38`, use forward and reverse DCSs are the `first` and `second` set of reads.|
+|:heavy_exclamation_mark:**Note** that we are comparing DCSs against human genome version `hg38`, use forward and reverse DCSs are the `first` and `second` set of reads.|
 
 We then repeat essentially the same with **BWA**:
 
 | Running BWA |
 |-----------------------------------|
 |![](https://galaxyproject.org/duplex/bwa.png)|
-|**Note** only here we use `bwa` as the readgroup ID.|
+|:heavy_exclamation_mark:**Note** only here we use `bwa` as the readgroup ID.|
 
 #### Merging 
 Since we have used two mappers - we have two BAM datasets. Yet because we have set readgroups we can now merge them into a single BAM dataset. This is because the individual reads will be labelled with readgroups (you will see how it will help later). To merge we use **MergeSamFiles** from `NGS: Picard`:
@@ -107,7 +107,7 @@ To normalize the positional distribution of indels we use **Left Align** utility
 | Left aligning indels |
 |-----------------------------------|
 |![](https://galaxyproject.org/duplex/leftAlign.png)|
-|**Note** here we use `hg38` as well. Obviously, one must use the same genome built you have aligned against with **BWA-MEM** and **BWA**.|
+|:heavy_exclamation_mark:**Note** here we use `hg38` as well. Obviously, one must use the same genome built you have aligned against with **BWA-MEM** and **BWA**.|
 
 #### Tabulating the differences
 To identify sites containing variants we use **Naive Variant Caller (NVC)** (`NGS: Variant Analysis`) which produces a simple count of differences given coverage and base quality per site (remember though that our qualities were "faked" during the conversion from FASTA to fastq and cannot be used here). So in the case of _ABL1_ we set parameters as follow:
