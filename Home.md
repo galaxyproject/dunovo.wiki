@@ -70,6 +70,7 @@ To normalize the positional distribution of indels we use **Left Align** utility
 | Left aligning indels |
 |-----------------------------------|
 |![](https://galaxyproject.org/duplex/leftAlign.png)|
+|**Note** here we use `hg38` as well. Obviously, one must use the same genome built you have aligned against with **BWA-MEM** and **BWA**.|
 
 #### Tabulating the differences
 To identify sites containing variants we use **Naive Variant Caller (NVC)** (`NGS: Variant Analysis`) which produces a simple count of differences given coverage and base quality per site (remember though that our qualities were "faked" during the conversion from FASTA to fastq and cannot be used here). So in the case of _ABL1_ we set parameters as follow:
