@@ -39,7 +39,7 @@ This analysis (and consequently the Galaxy's history) can be divided into three 
 
 | Analysis outline |
 |-----------------------------------|
-|![outline](https://galaxyproject.org/duplex/historyOverview.png)|
+|![steps](https://galaxyproject.org/duplex/steps.png)|
 
 ## Generating consensus sequences
 
