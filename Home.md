@@ -27,6 +27,7 @@ This step has generated two datasets: one for forward and one for reverse reads 
 ### Filtering consensi
 
 The _Du Novo_ algorithm occasionally inserts `N` and/or [IUPAC notations](https://en.wikipedia.org/wiki/Nucleic_acid_notation) at sites where a definive base cannot be identified according to the major rule consensus. We however do not want such bases when we call variants. The tool **Sequence Content Trimmer** will help with filtering these out. Here are the parameters we used:
+
 | Sequence Content Trimmer Settings |
 |-----------------------------------|
 |![ContentTrimmer](https://galaxyproject.org/duplex/contentTrimmer.png)|
