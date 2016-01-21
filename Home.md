@@ -26,7 +26,7 @@ From tool section `NGS: Du Novo` we ran:
 
 The _Du Novo_ algorithm occasionally inserts `N` and/or [IUPAC notations](https://en.wikipedia.org/wiki/Nucleic_acid_notation) at sites where a definive base cannot be identified according to the major rule consensus. We however do not want such bases when we call variants. The tool **Sequence Content Trimmer** will help with filtering these out. Here are the parameters we used:
 
-| Sequence Content Trimmer Settings |
+| Sequence Content Trimmer settings |
 |-----------------------------------|
 |![ContentTrimmer](https://galaxyproject.org/duplex/contentTrimmer.png)|
 | Where:<br>- `Paired reads = Paired` (because DCSs are reported as forward and reverse)<br>- `Bases to filter on = NRYSWKMBDHV` (all ambiguous nucleotides)<br>- `Frequency threshold = 0.2` (A window [see below] cannot have more than 20% of ambiguous bases)<br>- `Size of the window = 10` (Size of the window)<br>- `Invert filter bases = No`<br>- `Set a minimum read length = 50` (We do not want _very_ short reads)|
@@ -65,7 +65,11 @@ Since we have used two mappers - we have two BAM datasets. Yet because we have s
 |![](https://galaxyproject.org/duplex/mergeSamFiles.png)|
 
 #### Left Aligning indels
-To normalize the positional distribution of indels we use **Left Align** utility (`NGS: Variant Analysis`) from [FreeBayes](https://github.com/ekg/freebayes#indels) package. This is necessary to avoid erroneous polymorphisms flanking regions with indels (e.g., in low complexity loci). 
+To normalize the positional distribution of indels we use **Left Align** utility (`NGS: Variant Analysis`) from [FreeBayes](https://github.com/ekg/freebayes#indels) package. This is necessary to avoid erroneous polymorphisms flanking regions with indels (e.g., in low complexity loci):
+
+| Left aligning indels |
+|-----------------------------------|
+|![](https://galaxyproject.org/duplex/leftAlign.png)|
 
 #### Tabulating the differences
 To identify sites containing variants we use **Naive Variant Caller (NVC)** (`NGS: Variant Analysis`) which produces a simple count of differences given coverage and base quality per site (remember though that our qualities were "faked" during the conversion from FASTA to fastq and cannot be used here). So in the case of _ABL1_ we set parameters as follow:
