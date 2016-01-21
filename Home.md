@@ -43,7 +43,7 @@ This analysis (and consequently the Galaxy's history) can be divided into three 
 
 ## Generating consensus sequences
 
-
+The starting point of the analyses are sequencing reads (usually in [fastq](https://en.wikipedia.org/wiki/FASTQ_format) format) produced from a duplex sequencing library.  
 
 ### Getting data in and assessing quality
 
