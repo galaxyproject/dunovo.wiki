@@ -19,13 +19,17 @@ The DCS have the ultimate accuracy, yet the SSCS can be very useful when amplico
 | Heteroduplex formation in ampliconic templates |
 |-----------------------------------|
 |![hd](https://galaxyproject.org/duplex/het.png)|
-| Image by Barbara Arbeithuber from Stoler, Arbeithuber et al. (submitted). Here there are two distinct types of viral genomes: carrying `A` and `G`. Because the population of genomes is enriched via PCR, heteroduplex formation takes place, skewing frequency estimates performed using DCSs |
+| Image by Barbara Arbeithuber from Stoler, Arbeithuber et al. (submitted). Here there are two distinct types of viral genomes: carrying `A` and `G`. Because the population of genomes is enriched via PCR, heteroduplex formation takes place, skewing frequency estimates performed using DCSs. |
 
 In the image above there are two alleles: green (A) and red (G). After PCR a fraction of molecules are in heteroduplex state. If this is now used as the starting DNA for a DS experiment, the heteroduplex molecules will manifest themselves as having an `N` at this site (because _Do Novo_ interprets disagreements as `N`s during consensus generation). So, DSCs produced from this dataset will have `A`, `G`, and `N` at the polymorphic site. Yet, SSCSs will only have `A` and `G`. Thus SSCS will give a more accurate estimate of the allele frequency at this site in this particular case. In _Du Novo_ SSCSs are generated when the **Output single-strand consensus sequences** option of **Du Novo: Make consensus reads** tool is set to `Yes` (see [here](#generating-duplex-consensus-sequences-dcs)).
 
 ## How to use this tutorial
 
-To Finish Today (Jan 21)
+If you are not familiar with Galaxy, [here](https://github.com/nekrut/galaxy/wiki/Galaxy101-1) is a good place to start. The entire analysis described here is accessible as a [Galaxy history](https://usegalaxy.org/u/aun1/h/duplex-analysis-abl1) (by clicking on this link you can create your own copy and play with it).
+
+Each history item has a ![refresh](http://galaxyproject.org/galaxy101/fa-refresh.png) button:
+
+![History Item](http://galaxyproject.org/duplex/histItem.png)
 
 ## Analyzing duplex consensus sequences
 [Galaxy history](https://usegalaxy.org/u/aun1/h/du-novo-abl1)
