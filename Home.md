@@ -44,6 +44,7 @@ Calling variants involves the following steps:
 
 #### Align against genome with **BWA** and **BWA-MEM**
 Here we use two mappers for added reliability. Importantly, when running each of the mappers properly assign readgroups for that this information can be used in the downstream analysis (do this by clicking on `Set read groups information` dropdown). For example, for **BWA-MEM** you would set parameters like this (for **BWA** you would use `bwa` as the readgroup ID):
+
 | Running BWA-MEM |
 |-----------------------------------|
 |![](https://galaxyproject.org/duplex/bwa-mem.png)|
