@@ -55,10 +55,14 @@ We then repeat essentially the same with **BWA**:
 | Running BWA |
 |-----------------------------------|
 |![](https://galaxyproject.org/duplex/bwa.png)|
-|**Note** only here we use `bwa` are the readgroup ID.|
+|**Note** only here we use `bwa` as the readgroup ID.|
 
 #### Merging 
-Since we have used two mappers - we have two BAM datasets. Yet because we have set readgroups we can now merge them into a single BAM dataset. This is because the individual reads will be labelled with readgroups (you will see how it will help later). To merge we use **MergeSamFiles** from `NGS: Picard`.
+Since we have used two mappers - we have two BAM datasets. Yet because we have set readgroups we can now merge them into a single BAM dataset. This is because the individual reads will be labelled with readgroups (you will see how it will help later). To merge we use **MergeSamFiles** from `NGS: Picard`:
+
+| Merging BAM datasets |
+|-----------------------------------|
+|![](https://galaxyproject.org/duplex/mergeSamFiles.png)|
 
 #### Left Aligning indels
 To normalize the positional distribution of indels we use **Left Align** utility (`NGS: Variant Analysis`) from [FreeBayes](https://github.com/ekg/freebayes#indels) package. This is necessary to avoid erroneous polymorphisms flanking regions with indels (e.g., in low complexity loci). 
