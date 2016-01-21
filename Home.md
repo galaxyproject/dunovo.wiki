@@ -43,9 +43,12 @@ This will filter forward and reverse DCSs are report them in [FASTA](https://en.
 Calling variants involves the following steps:
 
 #### Align against genome with **BWA** and **BWA-MEM**
-Here we use two mappers for added reliability. Importantly, when running each of the mappers properly assign readgroups for that this information can be used in the downstream analysis (do this by clicking on `Set read groups information` dropdown). For example, for **BWA-MEM** you would set it like this (for **BWA** you would use `bwa` as the readgroup ID):
+Here we use two mappers for added reliability. Importantly, when running each of the mappers properly assign readgroups for that this information can be used in the downstream analysis (do this by clicking on `Set read groups information` dropdown). For example, for **BWA-MEM** you would set parameters like this (for **BWA** you would use `bwa` as the readgroup ID):
+| Running BWA-MEM |
+|-----------------------------------|
+|![](https://galaxyproject.org/duplex/bwa-mem.png)|
+|**Note** that we are comparing DCSs against human genome version `hg38`, use forward and reverse DCSs are the `first` and `second` set of reads.|
 
-![](https://galaxyproject.org/duplex/rg-bwa-mem.png)
 #### Merging 
 Since we have used two mappers - we have two BAM datasets. Yet because we have set readgroups we can now merge them into a single BAM dataset. This is because the individual reads will be labelled with readgroups (you will see how it will help later). To merge we use **MergeSamFiles** from `NGS: Picard`.
 
