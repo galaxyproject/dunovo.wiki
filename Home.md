@@ -96,12 +96,14 @@ There are 3,264 lines in the output, which is clearly too much. Using **Filter**
 
 will get that number to only 4 (showing just some of the columns):
 
-SAMPLE  | POS       |  MAJOR | MINOR | MAF     | BIAS
-:-------|:----------|-------:|------:|--------:|----:
-bwa     | 130872141 |  G     |  A    | 0.01274 | 1.276
-bwa-mem | 130872141 |  G     |  A    | 0.01274 | 1.276
-bwa     | 130880141 |  A     |  G    | 0.47858 | 0.01862
-bwa-mem | 130880141 |  A     |  G    | 0.47858 | 0.01862
+Analysis  | POS       |  MAJOR | MINOR | MAF     |
+:-------|:----------|-------:|------:|--------:|
+bwa     | 130,872,141 |  G     |  A    | 0.013 |
+bwa-mem | 130,872,141 |  G     |  A    | 0.013 |
+bwa     | 130,880,141 |  A     |  G    | 0.479 |
+bwa-mem | 130,880,141 |  A     |  G    | 0.479 |
+
+We can see that results of both mappers agree very well. The reason we see these numbers grouped by mappers is because we have correctly set the readgroups while mapping 
 
 The polymorphism we are interested in (and the one reported by [Schmitt and colleagues] (http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)) is at the position 130,872,141 and has a frequency of 1.28%. The other site (position 130,880,141) is a known common variant [rs2227985](http://www.ncbi.nlm.nih.gov/SNP/snp_ref.cgi?type=rs&rs=rs2227985), which heterozygous in this sample. 
 
