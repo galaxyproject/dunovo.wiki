@@ -9,6 +9,18 @@ Calling low frequency variants from next generation sequencing (NGS) data is cha
 |![duplex](https://galaxyproject.org/duplex/ds.png)|
 | From Schmitt et al. [(2012)](http://www.pnas.org/content/109/36/14508.short) |
 
+In essence the DS procedure produces two kinds of output:
+
+* Single Stranded Consensus Sequences (SSCS; Panel IV in the figure above);
+* Duplex Consensus Sequences (DCS; Panel V in the figure above).
+
+The DCS have the ultimate accuracy, yet the SSCS can be very useful when ampliconic DNA is used as an input to a DS experiment. Let us illustrate the utility of SSCS with the following example. Suppose one is interested in quantifying variants in a virus that has a very low titer in body fluids. Since DS procedure requires a substantial amount of starting DNA (between [between 0.2 and 3 micrograms](http://nature.com/nprot/journal/v9/n11/full/nprot.2014.170.html)) the virus needs to enriched. This can be done, for example, with the long range PCR amplifying the entire genome of the virus. Yet the problem is that during the amplification heterologous strands will almost certainly realign to some extent forming hetoroduplex molecules:
+
+| Heteroduplex formation in ampliconic templates |
+|-----------------------------------|
+|![hd](https://galaxyproject.org/duplex/heteroduplex.png)|
+| Image by Barbara Arbeithuber from Stoler, Arbeithuber et al. (submitted) |
+
 ## How to use this tutorial
 
 ## Analyzing duplex consensus sequences
