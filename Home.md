@@ -44,7 +44,7 @@ This analysis (and consequently the Galaxy's history) can be divided into three 
 |-----------------------------------|
 |![steps](https://galaxyproject.org/duplex/steps.png)|
 
-## Start -> Generating consensus sequences
+## Start: Generating consensus sequences
 
 The starting point of the analyses are sequencing reads (usually in [fastq](https://en.wikipedia.org/wiki/FASTQ_format) format) produced from a duplex sequencing library.  
 
@@ -60,22 +60,22 @@ One can see that these data are of excellent quality and no additional processin
 
 ### Generating Duplex Consensus Sequences (DCS)
 
-From tool section `NGS: Du Novo` we ran:
- * **Make families** (`Tag length = 12`; `Invariant sequence length = 5`)
- * **Align families** (This is **the most** time consuming step of the workflow. It is best run overnight.)
- * **Make consensus reads** (`Minimum reads per family = 3`; `Minimum base quality = 20`; `FASTQ format = Sanger` ; `Output single-strand consensus sequences = Yes` :point_left: This is particularly important as explained below the following image)
+From tool section **NGS: Du Novo** we ran:
+ 1. **Make families** (`Tag length = 12`; `Invariant sequence length = 5`)
+ 2. **Align families** (This is **the most** time consuming step of the workflow. It may take multiple days to run.)
+ 3. **Make consensus reads** (`Minimum reads per family = 3`; `Minimum base quality = 20`; `FASTQ format = Sanger` ; `Output single-strand consensus sequences = Yes` :point_left: This is particularly important as explained below the following image)
 
 This is the exact image of the **Make consensus reads** interface:
 
 | Making DCS and SSCS |
 |-----------------------------------|
 |![Make consesni](https://galaxyproject.org/duplex/makeCons.png)|
-|:heavy_exclamation_mark: **Note** that **Output single-strand consensus sequences** is set to `Yes`. [Above](#background) we explained why single-strand consensus sequences (SSCS) may be important. [Below](#analysis-of-single-strand-consensus-data) we show how they can be used.
+|:heavy_exclamation_mark: **Note** that **Output single-strand consensus sequences** is set to `Yes`. [Above](#background) we explained why single-strand consensus sequences (SSCS) may be important in some applications. [Below](#analysis-of-single-strand-consensus-data) we show how they can be used.
 
 
 ### Filtering consensi
 
-The _Du Novo_ algorithm occasionally inserts `N` and/or [IUPAC notations](https://en.wikipedia.org/wiki/Nucleic_acid_notation) at sites where a definive base cannot be identified according to the major rule consensus. We however do not want such bases when we call variants. The tool **Sequence Content Trimmer** will help with filtering these out. Here are the parameters we used:
+The _Du Novo_ algorithm occasionally inserts`N`and/or [IUPAC notations](https://en.wikipedia.org/wiki/Nucleic_acid_notation) at sites where a definive base cannot be identified according to the major rule consensus. We however do not want such bases when we call variants. The tool **Sequence Content Trimmer** will help with filtering these out. Here are the parameters we used:
 
 | Sequence Content Trimmer settings |
 |-----------------------------------|
