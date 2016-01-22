@@ -36,9 +36,9 @@ Each history item has a Rerun ![refresh](http://galaxyproject.org/galaxy101/fa-r
 Clicking this button will show you how this tool was run with all parameters filled in exactly.
 
 This analysis (and consequently the Galaxy's history) can be divided into three parts
-1. Consensus generation from initial sequencing reads
-2. Analysis of Duplex Consensus Sequences (DCS)
-3. Analysis of Single Strand Consensus Sequences (SSCS):
+ 1. Consensus generation from initial sequencing reads
+ 2. Analysis of Duplex Consensus Sequences (DCS)
+ 3. Analysis of Single Strand Consensus Sequences (SSCS):
 
 | Analysis outline |
 |-----------------------------------|
