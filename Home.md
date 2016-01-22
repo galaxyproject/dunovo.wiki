@@ -154,16 +154,16 @@ There are 3,264 lines in the output, which is clearly too much. Using **Filter**
 
 will get that number to only 4 (showing just some of the columns):
 
-Analysis  | Position (chr9)|  Major allele | Minor allele | MAF     |
+Mapper  | Position (chr9)|  Major allele | Minor allele | MAF     |
 :-------|----------:|:-------:|:------:|--------:|
 bwa     | 130,872,141 |  G     |  A    | 0.013 |
 bwa-mem | 130,872,141 |  G     |  A    | 0.013 |
 bwa     | 130,880,141 |  A     |  G    | 0.479 |
 bwa-mem | 130,880,141 |  A     |  G    | 0.479 |
 
-We can see that results of both mappers agree very well. The reason we see these numbers grouped by mappers is because we have correctly set the readgroups while [mapping](#align-against-genome-with-bwa-and-bwa-mem). 
+We can see that results of both mappers agree very well. The reason we see these numbers grouped by mappers is because we have set the readgroups while [mapping](#align-against-genome-with-bwa-and-bwa-mem). 
 
-The polymorphism we are interested in (and the one reported by [Schmitt and colleagues] (http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)) is at the position 130,872,141 and has a frequency of 1.3%. The other site (position 130,880,141) is a known common variant [rs2227985](http://www.ncbi.nlm.nih.gov/SNP/snp_ref.cgi?type=rs&rs=rs2227985), which heterozygous in this sample. 
+The polymorphism we are interested in (and the one reported by [Schmitt and colleagues] (http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)) is at the position 130,872,141 and has a frequency of 1.3%. The other site (position 130,880,141) is a known common variant [rs2227985](http://www.ncbi.nlm.nih.gov/SNP/snp_ref.cgi?type=rs&rs=rs2227985), which is heterozygous in this sample. 
 
 ## Analysis of single strand consensus data
 
@@ -182,7 +182,7 @@ SSCSs are generated when the **Output single-strand consensus sequences** option
 The analysis described above can be rerun using a workflow. Workflow combined all steps into a single entity that only needs to be executed once. We provide two workflows:
 
 * _Du Novo_ analysis from reads (import from [here](https://usegalaxy.org/u/aun1/w/duplex-analysis-from-reads)). This workflow uses fastq reads as input. It should be used if you analyze data for first time. 
-* _Du Novo_ analysis from aligned families (import from [here](https://usegalaxy.org/u/aun1/w/copy-of-duplex-analysis-from-reads)). This workflow starts with aligned families (it does not include _Du Novo_ tools). It should be used for re-analysis of already generated DCS and SSCS data. 
+* _Du Novo_ analysis from aligned families (import from [here](https://usegalaxy.org/u/aun1/w/copy-of-duplex-analysis-from-reads)). This workflow starts with aligned families. It should be used for re-analysis of already generated DCS and SSCS data. 
 
 | Starting from Reads |
 |-----------------------------------|
