@@ -95,28 +95,28 @@ The _Du Novo_ algorithm occasionally inserts`N`and/or [IUPAC notations](https://
 
 At this point we have trimmed DCSs in fastq format. We can now proceed to calling variants. This involves the following steps:
 
- 1. [Align against reference genome](#align-against-genome-with-bwa-and-bwa-mem);
- 2. [Merge results of multiple mappers](#merging) :point_left: This step is only useful if one uses multiple mappers (which we do here to show concordance. But this is not strictly necessary);
- 3. [Left aligning indels](#left-aligning-indels);
- 4. [Tabulate the differences](#tabulating-the-differences).
+ 1. [Align against reference genome](#align-against-genome-with-bwa-and-bwa-mem)
+ 2. [Merge results of multiple mappers](#merging) :point_left: This step is only useful if one uses multiple mappers (which we do here to show concordance. But this is not strictly necessary.)
+ 3. [Left aligning indels](#left-aligning-indels)
+ 4. [Tabulate the differences](#tabulating-the-differences)
 
 #### Align against genome with **BWA** and **BWA-MEM**
-Here we use two mappers for added reliability. Importantly, when running each of the mappers properly assign readgroups for that this information can be used in the downstream analysis (do this by clicking on `Set read groups information` dropdown). For example, for **BWA-MEM** you would set parameters like this (for **BWA** you would use `bwa` as the readgroup ID):
+Here we use two mappers for added reliability (this is not necessary in most situations as long as you use the right mapper for input data). To differentiate between results produced by each mapper we assign readgroups (this is done by clicking on **Set read groups information** dropdown). For example, for **BWA-MEM** you would set parameters like this:
 
 | Running BWA-MEM |
 |-----------------------------------|
 |![](https://galaxyproject.org/duplex/bwa-mem.png)|
-|:heavy_exclamation_mark:**Note** that we are comparing DCSs against human genome version `hg38`, use forward and reverse DCSs are the `first` and `second` set of reads.|
+|:heavy_exclamation_mark:**Note** that we are comparing DCSs against human genome version `hg38`, use forward and reverse DCSs are the `first` and `second` set of reads. Readgroup **SM** and **ID** tags are set `bwa-mem`.|
 
 We then repeat essentially the same with **BWA**:
 
 | Running BWA |
 |-----------------------------------|
 |![](https://galaxyproject.org/duplex/bwa.png)|
-|:heavy_exclamation_mark:**Note** here we use `bwa` as the readgroup ID.|
+|:heavy_exclamation_mark:**Note** here we use `bwa` as the readgroup **ID** and **SM** tags.|
 
 #### Merging 
-Since we have used two mappers - we have two BAM datasets. Yet because we have set readgroups we can now merge them into a single BAM dataset. This is because the individual reads will be labelled with readgroups (you will see how it will help later). To merge we use **MergeSamFiles** from `NGS: Picard`:
+Since we have used two mappers - we have two BAM datasets. Yet because we have set readgroups we can now merge them into a single BAM dataset. This is because the individual reads will be labelled with readgroups (you will see how it will help later). To merge we use **MergeSamFiles** from tool section **NGS: Picard**:
 
 | Merging BAM datasets |
 |-----------------------------------|
@@ -131,14 +131,14 @@ To normalize the positional distribution of indels we use **Left Align** utility
 |:heavy_exclamation_mark:**Note** here we use `hg38` as well. Obviously, one must use the same genome built you have aligned against with **BWA-MEM** and **BWA**.|
 
 #### Tabulating the differences
-To identify sites containing variants we use **Naive Variant Caller (NVC)** (`NGS: Variant Analysis`) which produces a simple count of differences given coverage and base quality per site (remember though that our qualities were "faked" during the conversion from FASTA to fastq and cannot be used here). So in the case of _ABL1_ we set parameters as follow:
+To identify sites containing variants we use **Naive Variant Caller (NVC)** (tool section **NGS: Variant Analysis**) which produces a simple count of differences given coverage and base quality per site (remember that our qualities were "faked" during the conversion from FASTA to fastq and cannot be used here). So in the case of _ABL1_ we set parameters as follow:
 
 | Finding variants with NVC |
 |-----------------------------------|
 |![](https://galaxyproject.org/duplex/nvc.png)|
 | Where:<br>- `Using reference genome = hg38` (As mentioned above, needs to be set to the same genome one have mapped against.)<br>- `Restrict to regions: Chromosome = chr9` (_ABL1_ is on chromosome 9. We set this to prevent **NVC** from wandering across the genome to save time.)<br>- `Minimum number of reads needed to consider a REF/ALT = 0` (Trying to maximize the number of sites. We can filter later.)<br>- `Minimum base quality = 20` (This default and is irrelevant because of "faking" quality scores during the conversion from FASTA to fastq).<br>- `Minimum mapping quality = 20` (This is helpful because it prevents reads mapping to multiple locations from being included in the tabulation. Such reads will have mapping quality of 0.)<br>- `Ploidy = 1` (Ploidy is irrelevant here as it is a mixture of multiple genomes)<br>- `Only write out positions with possible alternate alleles = No` (We can filter later)<br>- `Report counts by strand = Yes` (This will be helpful to gauge the strand bias).|
 
-The **NVC** generates a [VCF](https://en.wikipedia.org/wiki/Variant_Call_Format) file that can be viewed at genome browsers such as [IGV](https://www.broadinstitute.org/igv/). Yet one rarely finds variants by looking at genome browsers. The next step is to generate a tab-delimited dataset of nucleotide counts using **Variant Annotator** from `NGS: Variant Analysis`. We ran it with the following parameters:
+The **NVC** generates a [VCF](https://en.wikipedia.org/wiki/Variant_Call_Format) file that can be viewed at genome browsers such as [IGV](https://www.broadinstitute.org/igv/). Yet one rarely finds variants by looking at genome browsers. The next step is to generate a tab-delimited dataset of nucleotide counts using **Variant Annotator** from tool section **NGS: Variant Analysis**. We ran it with the following parameters:
 
 | Annotating variable sites |
 |-----------------------------------|
@@ -146,7 +146,7 @@ The **NVC** generates a [VCF](https://en.wikipedia.org/wiki/Variant_Call_Format)
 | Where `Coverage threshold = 10` (To reduce noise) and `Output stranded base counts = Yes` (to see strand bias) |
 
 
-There are 3,264 lines in the output, which is clearly too much. Using **Filter** tool (`Filter and Sort`) with expression `c16 >= 0.01`(because column 16 contains minor allele frequency [MAF] and we are interested in those sites where MAF >= 1%): 
+There are 3,264 lines in the output, which is clearly too much. Using **Filter** tool (tool section **Filter and Sort**) with expression `c16 >= 0.01`(because column 16 contains minor allele frequency - MAF - and we are interested in those sites where MAF >= 1%): 
 
 | Filtering variable sites |
 |-----------------------------------|
@@ -154,8 +154,8 @@ There are 3,264 lines in the output, which is clearly too much. Using **Filter**
 
 will get that number to only 4 (showing just some of the columns):
 
-Analysis  | POS       |  MAJOR | MINOR | MAF     |
-:-------|:----------|-------:|------:|--------:|
+Analysis  | Position (chr9)|  Major allele | Minor allele | MAF     |
+:-------|----------:|:-------:|:------:|--------:|
 bwa     | 130,872,141 |  G     |  A    | 0.013 |
 bwa-mem | 130,872,141 |  G     |  A    | 0.013 |
 bwa     | 130,880,141 |  A     |  G    | 0.479 |
