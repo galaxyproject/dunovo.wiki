@@ -80,20 +80,25 @@ The _Du Novo_ algorithm occasionally inserts`N`and/or [IUPAC notations](https://
 | Sequence Content Trimmer settings |
 |-----------------------------------|
 |![ContentTrimmer](https://galaxyproject.org/duplex/contentTrimmer.png)|
-| Where:<br>- `Paired reads = Paired` (because DCSs are reported as forward and reverse)<br>- `Bases to filter on = NRYSWKMBDHV` (all ambiguous nucleotides)<br>- `Frequency threshold = 0.2` (A window [see below] cannot have more than 20% of ambiguous bases)<br>- `Size of the window = 10` (Size of the window)<br>- `Invert filter bases = No`<br>- `Set a minimum read length = 50` (We do not want _very_ short reads)|
+| Where:<br>- `Paired reads = Paired` (because DCSs are reported as forward and reverse)<br>- `Bases to filter on = NRYSWKMBDHV` (all ambiguous nucleotides)<br>- `Frequency threshold = 0.2` (A window [see the next parameter below] cannot have more than 20% of ambiguous bases)<br>- `Size of the window = 10` (Size of the window)<br>- `Invert filter bases = No`<br>- `Set a minimum read length = 50` (We do not want _very_ short reads)|
 
 ### Generating fastq
 
-This will filter forward and reverse DCSs are report them in [FASTA](https://en.wikipedia.org/wiki/FASTA_format) format. Yet the downstream tools require [fastq](https://en.wikipedia.org/wiki/FASTQ_format) format. To address this we convert FASTA into fastq using **Combine FASTA and QUAL** from `NGS: QC and manipulation`. In this case the quality values are filled in with the maximum allowed value of 93, which is fine as we will not rely on quality scores in the rest of the analysis. 
+[The previous step](#filtering-consensi) filters forward and reverse DCSs and reports them in [FASTA](https://en.wikipedia.org/wiki/FASTA_format) format. Yet the downstream tools require [fastq](https://en.wikipedia.org/wiki/FASTQ_format) format. To address this we convert FASTA into fastq using **Combine FASTA and QUAL** from tool section **NGS: QC and manipulation**. In this case the quality values are filled in with the maximum allowed value of 93 (essentially we fake them here), which is fine as we will not rely on quality scores in the rest of the analysis. 
 
 | Combine FASTA and QUAL |
 |-----------------------------------|
 |![ContentTrimmer](https://galaxyproject.org/duplex/combineFandQ.png)|
-| :heavy_exclamation_mark:**Note** that here two datasets are selected simultaneously because we clicked the multiple datasets button the left of the **FASTA File** dropdown:<br> ![](https://galaxyproject.org/duplex/multiDataset.png)|
+| :heavy_exclamation_mark:**Note** that here two datasets (#8 and #9) are selected simultaneously because we clicked the multiple datasets button the left of the **FASTA File** dropdown:<br> ![](https://galaxyproject.org/duplex/multiDataset.png)|
 
 ### Calling variants
 
-Calling variants involves the following steps:
+At this point we have trimmed DCSs in fastq format. We can now proceed to calling variants. This involves the following steps:
+
+ 1. [Align against reference genome](#align-against-genome-with-bwa-and-bwa-mem)
+ 2. [Marge results of multiple mappers](#merging)
+ 3. [Left aligning indels](#left-aligning-indels)
+ 4. [Tabulating the differences](#tabulating-the-differences)
 
 #### Align against genome with **BWA** and **BWA-MEM**
 Here we use two mappers for added reliability. Importantly, when running each of the mappers properly assign readgroups for that this information can be used in the downstream analysis (do this by clicking on `Set read groups information` dropdown). For example, for **BWA-MEM** you would set parameters like this (for **BWA** you would use `bwa` as the readgroup ID):
