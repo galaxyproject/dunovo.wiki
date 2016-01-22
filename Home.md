@@ -95,10 +95,10 @@ The _Du Novo_ algorithm occasionally inserts`N`and/or [IUPAC notations](https://
 
 At this point we have trimmed DCSs in fastq format. We can now proceed to calling variants. This involves the following steps:
 
- 1. [Align against reference genome](#align-against-genome-with-bwa-and-bwa-mem)
- 2. [Marge results of multiple mappers](#merging)
- 3. [Left aligning indels](#left-aligning-indels)
- 4. [Tabulating the differences](#tabulating-the-differences)
+ 1. [Align against reference genome](#align-against-genome-with-bwa-and-bwa-mem);
+ 2. [Merge results of multiple mappers](#merging) :point_left: This step is only useful if one uses multiple mappers (which we do here to show concordance. But this is not strictly necessary);
+ 3. [Left aligning indels](#left-aligning-indels);
+ 4. [Tabulate the differences](#tabulating-the-differences).
 
 #### Align against genome with **BWA** and **BWA-MEM**
 Here we use two mappers for added reliability. Importantly, when running each of the mappers properly assign readgroups for that this information can be used in the downstream analysis (do this by clicking on `Set read groups information` dropdown). For example, for **BWA-MEM** you would set parameters like this (for **BWA** you would use `bwa` as the readgroup ID):
