@@ -1,29 +1,29 @@
 # Running _Du Novo_ interactively from Galaxy | An _ABL1_ example
 
-This page explains how to perform discovery of low frequency variants from duplex sequencing data. As an example dataset we use the _ABL1_ dataset published by Schmitt et al. ([2015](http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html)). Specifically we use the dataset with an accession number [SRR1799908](http://www.ncbi.nlm.nih.gov/sra/?term=SRR1799908). 
+This page explains how to perform discovery of low frequency variants from duplex sequencing data. As an example dataset we use the _ABL1_ dataset published by [Schmitt and colleagues](http://www.nature.com/nmeth/journal/v12/n5/full/nmeth.3351.html) (SRA accession [SRR1799908](http://www.ncbi.nlm.nih.gov/sra/?term=SRR1799908)). 
 
 ## Background
 
-Calling low frequency variants from next generation sequencing (NGS) data is challenging due to significant amount of noise characteristic of NGS technologies. [Duplex sequencing](http://www.pnas.org/content/109/36/14508.short) (DS) was designed to address this problem by increasing sequencing accuracy by over four orders of magnitude. DS uses randomly generated barcodes to uniquely tag each molecule in a sample. The tagged fragments are then PCR amplified prior to the preparation of a sequencing library, creating fragment families characterized by unique combination of barcodes at both 5’ and 3’ ends:
+Calling low frequency variants from next generation sequencing (NGS) data is challenging due to significant amount of noise characteristic of these technologies. [Duplex sequencing](http://www.pnas.org/content/109/36/14508.short) (DS) was designed to address this problem by increasing sequencing accuracy by over four orders of magnitude. DS uses randomly generated barcodes to uniquely tag each molecule in a sample. The tagged fragments are then PCR amplified prior to the preparation of a sequencing library, creating fragment families characterized by unique combination of barcodes at both 5’ and 3’ ends:
 
 | The logic of duplex sequencing |
 |-----------------------------------|
 |![duplex](https://galaxyproject.org/duplex/ds.png)|
 | From Schmitt et al. [(2012)](http://www.pnas.org/content/109/36/14508.short) |
 
-In essence the DS procedure produces two kinds of output:
+The computational analysis of DS data (Part `C` in the figure above) produces two kinds of output:
 
-* Single Stranded Consensus Sequences (SSCS; Panel IV in the figure above);
-* Duplex Consensus Sequences (DCS; Panel V in the figure above).
+* Single Strand Consensus Sequences (SSCS; panel `iv` in the figure above);
+* Duplex Consensus Sequences (DCS; panel `v` in the figure above).
 
-The DCS have the ultimate accuracy, yet the SSCS can be very useful when ampliconic DNA is used as an input to a DS experiment. Let us illustrate the utility of SSCS with the following example. Suppose one is interested in quantifying variants in a virus that has a very low titer in body fluids. Since DS procedure requires a substantial amount of starting DNA (between [between 0.2 and 3 micrograms](http://nature.com/nprot/journal/v9/n11/full/nprot.2014.170.html)) the virus needs to enriched. This can be done, for example, with the long range PCR amplifying the entire genome of the virus. Yet the problem is that during the amplification heterologous strands will almost certainly realign to some extent forming hetoroduplex molecules:
+The DCSs have the ultimate accuracy, yet the SSCSs can also be very useful when ampliconic DNA is used as an input to a DS experiment. Let us illustrate the utility of SSCSs with the following example. Suppose one is interested in quantifying variants in a virus that has a very low titer in body fluids. Since DS procedure requires a substantial amount of starting DNA (between [between 0.2 and 3 micrograms](http://nature.com/nprot/journal/v9/n11/full/nprot.2014.170.html)) the virus needs to be enriched. This can be done, for example, with a PCR designed to amplify the entire genome of the virus. Yet the problem is that during the amplification heterologous strands will almost certainly realign to some extent forming hetoroduplex molecules:
 
 | Heteroduplex formation in ampliconic templates |
 |-----------------------------------|
 |![hd](https://galaxyproject.org/duplex/het.png)|
 | Image by Barbara Arbeithuber from Stoler, Arbeithuber et al. (submitted). Here there are two distinct types of viral genomes: carrying `A` and `G`. Because the population of genomes is enriched via PCR, heteroduplex formation takes place, skewing frequency estimates performed using DCSs. |
 
-In the image above there are two alleles: green (A) and red (G). After PCR a fraction of molecules are in heteroduplex state. If this is now used as the starting DNA for a DS experiment, the heteroduplex molecules will manifest themselves as having an `N` at this site (because _Do Novo_ interprets disagreements as `N`s during consensus generation). So, DSCs produced from this dataset will have `A`, `G`, and `N` at the polymorphic site. Yet, SSCSs will only have `A` and `G`. Thus SSCS will give a more accurate estimate of the allele frequency at this site in this particular case. In _Du Novo_ SSCSs are generated when the **Output single-strand consensus sequences** option of **Du Novo: Make consensus reads** tool is set to `Yes` (see [here](#generating-duplex-consensus-sequences-dcs)).
+In the image above there are two alleles: green (A) and red (G). After PCR a fraction of molecules are in heteroduplex state. If this PCR-derived DNA is now used as the starting material for a DS experiment, the heteroduplex molecules will manifest themselves as having an `N` base at this site (because _Do Novo_ interprets disagreements as `N`s during consensus generation). So, DSCs produced from this dataset will have `A`, `G`, and `N` at the polymorphic site. Yet, SSCSs will only have `A` and `G`. Thus SSCS will give a more accurate estimate of the allele frequency at this site in this particular case. In _Du Novo_ SSCSs are generated when the **Output single-strand consensus sequences** option of **Du Novo: Make consensus reads** tool is set to `Yes` (see [here](#generating-duplex-consensus-sequences-dcs)).
 
 ## How to use this tutorial
 
@@ -35,7 +35,10 @@ Each history item has a Rerun ![refresh](http://galaxyproject.org/galaxy101/fa-r
 
 Clicking this button will show you how this tool was run with all parameters filled in exactly.
 
-This analysis (and consequently the Galaxy's history) can be divided into three parts - (1) Consensus generation from initial sequencing reads, (2) analysis of Duplex Consensus Sequences (DCS), and (3) analysis of Single Strand Consensus Sequences (SSCS):
+This analysis (and consequently the Galaxy's history) can be divided into three parts
+1. Consensus generation from initial sequencing reads
+2. Analysis of Duplex Consensus Sequences (DCS)
+3. Analysis of Single Strand Consensus Sequences (SSCS):
 
 | Analysis outline |
 |-----------------------------------|
