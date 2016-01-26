@@ -8,7 +8,7 @@ Calling low frequency variants from next generation sequencing (NGS) data is cha
 
 | The logic of duplex sequencing |
 |-----------------------------------|
-|![duplex](https://galaxyproject.org/duplex/ds.png)|
+|[![duplex](https://galaxyproject.org/duplex/ds.png)](http://www.pnas.org/content/109/36/14508/F1.expansion.html)|
 | From Schmitt et al. [(2012)](http://www.pnas.org/content/109/36/14508.short) |
 
 The computational analysis of DS data (Part `C` in the figure above) produces two kinds of output:
