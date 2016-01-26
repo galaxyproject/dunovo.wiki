@@ -190,7 +190,7 @@ The analysis described above can be rerun using a workflow. Workflow combined al
 
 | Starting from DCS/SSCS data |
 |-----------------------------------|
-|![](https://galaxyproject.org/duplex/fromDCS.png)|
+|[![](https://galaxyproject.org/duplex/fromDCS.png)](https://galaxyproject.org/duplex/fromDCS.png)|
 
 ## If things don't work...
 ...you need to complain. Use [Galaxy's BioStar Channel](https://usegalaxy.org/biostar/biostar_redirect) to do this. 
