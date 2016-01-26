@@ -186,7 +186,7 @@ The analysis described above can be rerun using a workflow. Workflow combined al
 
 | Starting from Reads |
 |-----------------------------------|
-|![](https://galaxyproject.org/duplex/fromReads.png)|
+|[![](https://galaxyproject.org/duplex/fromReads.png)](https://galaxyproject.org/duplex/fromReads.png)|
 
 | Starting from DCS/SSCS data |
 |-----------------------------------|
